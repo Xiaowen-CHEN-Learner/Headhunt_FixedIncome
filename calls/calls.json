@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "logged_by_rule": "Append only. A call is added before its outcome is known; the commit that adds it is its public time stamp. Corrections are added as dated notes, never by rewriting an entry.",
+  "calls": [
+    {
+      "id": "2026-09-fed-funds-october",
+      "kind": "probability",
+      "title": "Fed funds target range after the 28 October 2026 FOMC",
+      "short_title": "Fed funds range after the 28 Oct FOMC",
+      "question": "Which path does the FOMC take at its 16 September and 28 October 2026 meetings, starting from a 3.50%-3.75% target range?",
+      "information_date": "2026-09-05",
+      "published": {
+        "date": "2026-10-03",
+        "where": "GitHub, Fordham-research-project-2026-2027, commit 1435d7a",
+        "url": "https://github.com/Xiaowen-CHEN-Learner/Fordham-research-project-2026-2027/commit/1435d7aedf9dd389e979587e66aeb53953dccfc7"
+      },
+      "logged_here": "2026-11-30",
+      "backfilled": true,
+      "authorship": "Fordham group project, five authors credited on the deck cover",
+      "source": {
+        "title": "Projecting the US Federal Funds Rate to Late October: A 2-Month Forward Scenario Analysis",
+        "pages": "PDF pages 23 to 29",
+        "url": "https://github.com/Xiaowen-CHEN-Learner/Fordham-research-project-2026-2027/blob/main/Financial%20Market/Week%202%20Projecting%20the%20US%20Federal%20Funds%20Rate%20to%20Late%20October.pdf"
+      },
+      "outcomes": [
+        {"key": "hold_hold", "label": "Hold, then hold", "end_range": "3.50%-3.75%", "market": 0.30, "team": 0.20},
+        {"key": "hold_hike", "label": "Hold, then hike", "end_range": "3.75%-4.00%", "market": 0.22, "team": 0.27},
+        {"key": "hike_hold", "label": "Hike, then hold", "end_range": "3.75%-4.00%", "market": 0.32, "team": 0.47},
+        {"key": "hike_hike", "label": "Hike, then hike", "end_range": "4.00%-4.25%", "market": 0.16, "team": 0.06}
+      ],
+      "baseline_note": "The market column is the one printed on the deck's conclusion slide, which the deck attributes to CME FedWatch. It has not been re-checked against an independent record.",
+      "resolution": {
+        "date": "2026-10-28",
+        "outcome": "hike_hold",
+        "decided_by": "data/fomc_decisions.csv"
+      },
+      "status": "resolved"
+    },
+    {
+      "id": "2026-10-two-year-treasury",
+      "kind": "trade",
+      "title": "Buy the 2-year Treasury note at 4.74%",
+      "short_title": "Buy the 2-year Treasury note at 4.74%",
+      "information_date": "2026-10-16",
+      "published": {
+        "date": "2026-10-17",
+        "where": "GitHub, Fordham-research-project-2026-2027, commit 2dbc5a9",
+        "url": "https://github.com/Xiaowen-CHEN-Learner/Fordham-research-project-2026-2027/commit/2dbc5a904a07a6e2239e0fe31f896b0240c8f811"
+      },
+      "logged_here": "2026-11-30",
+      "backfilled": true,
+      "authorship": "Fordham group project, five authors credited on the deck cover",
+      "source": {
+        "title": "Conservative Fixed-income Solution: 2 Year Treasury Note",
+        "pages": "PDF pages 29 to 43",
+        "url": "https://github.com/Xiaowen-CHEN-Learner/Fordham-research-project-2026-2027/blob/main/Financial%20Market/Week%207%20Final%20Project_Conservative_Fixed_Income_Solution_2Y_Treasury_Note.pdf"
+      },
+      "entry": {
+        "date": "2026-10-16",
+        "tenor_years": 2,
+        "stated_yield_pct": 4.74,
+        "next_close_after_publication": "2026-10-19"
+      },
+      "horizon_years": 1,
+      "comparators": {
+        "avoided_tenor_years": 10,
+        "bill_tenor": "3M",
+        "deck_bill_yield_pct": 4.3
+      },
+      "deck_valuation": {
+        "fair_value_yield_pct": 3.98,
+        "expected_return_pct": 5.5,
+        "stop_exit_price_pct": -0.9,
+        "stop_shock_bp": 46,
+        "duration_used": 1.9,
+        "long_end_loss_for_same_shock_pct": -4.0,
+        "breakeven_bp": 250
+      },
+      "scenarios": [
+        {"name": "Bull", "probability": 0.20, "yield_pct": 3.35, "deck_return_pct": 6.1},
+        {"name": "Base", "probability": 0.45, "yield_pct": 4.05, "deck_return_pct": 5.4},
+        {"name": "AI bust", "probability": 0.15, "yield_pct": 3.00, "deck_return_pct": 6.4},
+        {"name": "Stagflation", "probability": 0.20, "yield_pct": 5.20, "deck_return_pct": 4.3}
+      ],
+      "triggers": [
+        {"role": "Stop", "label": "2-year yield closes above 5.20%", "type": "yield_above", "tenor": "2Y", "level_pct": 5.20},
+        {"role": "Stop", "label": "Core CPI at or above 0.4% m/m, twice", "type": "cpi_at_least", "level_pct": 0.4, "times": 2},
+        {"role": "Add", "label": "2-year yield above 5.00%", "type": "yield_above", "tenor": "2Y", "level_pct": 5.00},
+        {"role": "Target", "label": "2-year yield reaches 3.35%", "type": "yield_below", "tenor": "2Y", "level_pct": 3.35},
+        {
+          "role": "Target",
+          "label": "Investment-grade spread (OAS) above 110 bp",
+          "type": "manual",
+          "observed": "99 bp on 26 Nov 2026, the widest of the 10 dates checked since entry",
+          "status": "Not hit on any date checked",
+          "source": "ICE BofA US Corporate Index OAS, read from FRED series BAMLC0A0CM on 30 Nov 2026. Licensed data: the series is not stored here.",
+          "url": "https://fred.stlouisfed.org/series/BAMLC0A0CM"
+        },
+        {
+          "role": "Hold while",
+          "label": "December hike delivered",
+          "type": "manual",
+          "observed": "FOMC meets 8 to 9 Dec 2026",
+          "status": "Pending",
+          "source": "Federal Reserve meeting calendar",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        },
+        {"role": "Hold while", "label": "Core CPI between 0.2% and 0.3% m/m", "type": "cpi_between", "low_pct": 0.2, "high_pct": 0.3},
+        {
+          "role": "Hold while",
+          "label": "Brent below $115",
+          "type": "manual",
+          "observed": "The deck does not say which Brent price. The EIA spot price was above $115 on the entry date and has been below it since 2 Nov; futures were not checked",
+          "status": "Not graded",
+          "source": "EIA Europe Brent spot price, read on 30 Nov 2026",
+          "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+        }
+      ],
+      "next_dates": [
+        {"date": "2026-12-09", "event": "FOMC decision (meeting of 8 to 9 Dec)"},
+        {"date": "2026-12-10", "event": "CPI for November"}
+      ],
+      "status": "open"
+    }
+  ]
+}
