@@ -20,3 +20,35 @@ The example assumes coupon-date settlement, whole coupon periods, fixed coupons,
 The October 1 data exports have **not** been validated by these tests. This example does not read or republish them. Their sources, observations, and redistribution conditions require a separate review.
 
 Implementation and tests were prepared with AI assistance during a portfolio improvement session. They are an educational baseline for Xavier to study, review, and extend, not evidence of an independently built production platform.
+
+## Track record tooling — 2026-11-30
+
+Environment: Python 3.13.18, Linux. Standard library only; no network access is used by the code or the tests.
+
+Commands actually executed:
+
+```bash
+python -m unittest discover -s tests -v
+python track_record.py
+python track_record.py --check
+python bond_demo.py
+```
+
+Result: **69 tests passed** (the 15 above and 54 new ones), and the generated `TRACK_RECORD.md` matched the committed file. This is a local result; see the repository's Actions tab for runs on GitHub.
+
+What the new tests cover:
+
+- **Pricing.** Coupon schedules, including month-end maturities; actual/actual accrued interest; the final-period simple-interest rule; a yield round trip; agreement with `bond_demo.py` on a coupon date; and one published reference price (94.63436, the answer in Microsoft's documentation of the `PRICE` function for the same cash-flow timing).
+- **Attribution.** The three components add up to the total; a flat, unchanged curve earns only carry; an upward slope gives roll-down; a parallel move shows up as curve change and agrees with duration; a coupon paid during the period is kept; the bill comparator rolls at maturity.
+- **Scoring.** Perfect, worst and equal-odds forecasts.
+- **Data.** Trading days in order, holidays absent, the October 2026 averages of the 2-year and 10-year columns equal to the Federal Reserve's monthly figures, and seven daily values equal to figures published elsewhere.
+- **Page.** The committed page equals what the script produces from the committed inputs.
+
+What has not been validated:
+
+- The 1-month, 3-month, 1-year and 7-year columns of the Treasury file have no independent comparison yet (see `data/README.md`).
+- The market probabilities in the Fed funds call are the ones printed in the deck and were not re-checked.
+- Prices are not compared with published prices of actual Treasury securities. The positions are hypothetical par notes valued off the par curve.
+- The credit-spread and oil observations in the trigger table were read by hand from the linked sources.
+
+The code, tests and pages were prepared with AI assistance on 30 November 2026. They are a baseline for Xavier to study, review and extend, not evidence of an independently built production system.

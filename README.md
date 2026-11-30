@@ -1,36 +1,60 @@
 # Fixed-Income Research Lab
 
-Government-bond and corporate-credit research, with a **runnable, offline bond-pricing example** and a separate archive of dated research inputs.
+Dated calls on rates and credit, each graded against public data with code anyone can rerun.
 
-**Xavier Chen · Fordham MS Finance**  
-**Status:** Educational research workspace, not a live dashboard or trading service.
+**Xavier Chen · Fordham MS Finance**
+**Status:** Educational research. Not a trading service and not investment advice.
 
-## Start with the working example
+## Track record
 
-[Source code](bond_demo.py) · [Expected output](examples/expected_scenarios.csv) · [Tests](tests/test_bond_demo.py) · [Validation record](docs/VALIDATION.md)
+| # | Call | Made | Status |
+|---|---|---|---|
+| 1 | Fed funds target range after the 28 Oct 2026 FOMC | 5 Sep 2026 | Resolved. The path given the highest probability (47%, against 32% for the market as recorded in the deck) is the one that happened |
+| 2 | Buy the 2-year Treasury note at 4.74% | 16 Oct 2026 | Open. Marked to market against bills and the 10-year note it was chosen over |
 
-Explore how the price of a fictional five-year, 5% coupon bond changes when its yield changes. The example calculates price, Macaulay duration, modified duration, and convexity, then compares exact repricing with the first-order duration approximation.
+**[Read the full track record](TRACK_RECORD.md)**, with the scores, the return split, every trigger and the caveats.
 
-All inputs are synthetic. No data-provider account, API key, download, or private workbook is needed.
+Both calls come from Fordham group projects and were added here afterwards, on 30 Nov 2026. Two calls are not yet a track record. From here on a call is committed before its outcome, and the commit is its time stamp.
 
-## Tech stack and installation
+## How a call is graded
 
-Python standard library only. Tested locally with Python **3.13.5**; no `pip install` step is needed for the example.
+- **Probability calls** get a Brier score and a log score, shown beside the market's probabilities as recorded when the call was made.
+- **Trades** are marked to market as a note bought at par and valued off the Treasury's published par curve. The return is split into carry, roll-down and curve change, set against the alternatives the call rejected, and each stop, add and target level is checked.
+- **The page is generated.** [`track_record.py`](track_record.py) builds it from the registry in [`calls/`](calls/) and the files in [`data/`](data/), and a test fails if the page and its inputs disagree. A trigger reading that depends on a licensed series is entered in the registry by hand, with its source.
+
+Rules for logging a call: [calls/README.md](calls/README.md). Formulas and limits: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+
+## Run it
+
+Python standard library only, nothing to install. Tested with Python 3.11, 3.12 and 3.13.
 
 ```bash
 git clone https://github.com/Xiaowen-CHEN-Learner/Headhunt_FixedIncome.git
 cd Headhunt_FixedIncome
-python bond_demo.py
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests    # 69 checks
+python track_record.py                  # rebuild TRACK_RECORD.md
+python track_record.py --check          # confirm the page matches its inputs
 ```
 
-## Usage
+## What is here
 
-Use decimal rates (`0.05` means 5%). Default face value is 100, maturity is five years, and coupons are semiannual.
+| Path | Contents |
+|---|---|
+| [`TRACK_RECORD.md`](TRACK_RECORD.md) | The graded calls. Generated |
+| [`calls/`](calls/) | The call registry and the rules for adding to it |
+| [`data/`](data/) | Treasury par yields, FOMC decisions and core CPI, each with its source |
+| [`fixedincome/`](fixedincome/) | Note and bill pricing on any settlement date, the par curve, the return split, forecast scoring |
+| [`track_record.py`](track_record.py) | Builds the page |
+| [`tests/`](tests/) | 69 checks on the pricing, the split, the scores, the data and the page |
+| [`notes/`](notes/) | Template for a monthly rates and credit note |
+| [`skills/`](skills/) | Two AI prompt files used to gather news and to stress-test an idea |
+| [`docs/`](docs/) | [Methodology](docs/METHODOLOGY.md), [roadmap](docs/ROADMAP.md), [validation record](docs/VALIDATION.md) |
+| [`bond_demo.py`](bond_demo.py) | The first example in this repository: price, duration and convexity of a bond on a coupon date |
+
+### The coupon-date example
 
 ```bash
 python bond_demo.py --coupon 0.05 --yield-rate 0.05 --years 5 --frequency 2
-python bond_demo.py --output output/scenarios.csv
 ```
 
 | Yield shock | Yield | Price per 100 | Exact price change |
@@ -41,44 +65,38 @@ python bond_demo.py --output output/scenarios.csv
 | +50 basis points | 5.50% | 97.839981 | -2.160019% |
 | +100 basis points | 6.00% | 95.734899 | -4.265101% |
 
-These are calculated educational examples, not market quotations, forecasts, or investment returns.
+Synthetic inputs: a five-year, 5% coupon bond. [`fixedincome/bonds.py`](fixedincome/bonds.py) extends the same pricing to any settlement date, and a test confirms the two agree on a coupon date.
 
-## Methodology and limits
+## Data
 
-The price is the sum of discounted coupon and principal cash flows. Valuation is exactly on a coupon date; maturity must span whole coupon periods. Annual nominal yield is compounded at the coupon frequency. Duration and convexity are derived from the same cash flows.
+Public sources only: the U.S. Treasury, the Federal Reserve and the Bureau of Labor Statistics. Sources, the way each file was read and how far it has been checked are in [data/README.md](data/README.md).
 
-There is no accrued interest, default, call feature, term structure, tax, fee, or liquidity adjustment. The example therefore does not replace a production bond-pricing or credit-risk system.
+A folder of terminal exports and screenshots collected on 1 Oct 2026 was removed from the current version on 30 Nov 2026, because terminal licences generally do not allow such material to be shared. [data/README.md](data/README.md) lists what it covered and the public route to each part.
 
-**Validation:** 15 local unit tests passed on October 3, 2026. See the [validation record](docs/VALIDATION.md) for the scope. Passing example tests does not validate the historical data archive or a trading strategy.
+## Limits
 
-## Existing research archive
+- Two calls, both from group work and both logged after the fact.
+- Positions are hypothetical par notes. No costs, tax or financing.
+- The Treasury file holds six maturities, and four of its columns have no independent check yet.
+- Notes are valued off par yields with straight-line interpolation, which is an approximation.
 
-The [October 1, 2026 snapshot](Fixed%20income%20data%20as%20of%20Oct%201%202026/) contains Excel workbooks, PNG charts, and an HTML spreadsheet export. The folder date is a collection date; individual observations may differ.
+## Roadmap
 
-| Area | Files present |
-| --- | --- |
-| Government bonds | US Treasury charts and a US 10-year workbook; Japan/China curve images |
-| Corporate credit | Workbooks labelled Oracle, NVIDIA, Meta, Microsoft, Google, Blackstone, BlackRock, and Blue Owl; selected spread files |
-| Macroeconomics | US, Japan, and China activity, inflation, and labour-market workbooks |
-| Cross-market reference | World bond, curve, and spread workbooks |
+Next: the official Treasury download, a zero curve and key-rate durations, pricing named Treasury notes against published prices, the first calls logged ahead of their outcomes, and a credit study of the debt behind the AI build-out. Details and targets: [docs/ROADMAP.md](docs/ROADMAP.md).
 
-This inventory does not establish accuracy or redistribution permissions. Inspect sources, instruments, units, dates, missing values, and external workbook connections before use. Do not redistribute restricted provider or institutional data. Use permitted samples or acquisition instructions where necessary.
+## Attribution and contact
 
-## Next development steps
+The two calls are from Fordham group projects; co-authors are credited on the cover of each deck, linked from the track record.
 
-Document archive sources and usage rights; add a field dictionary; extend the analytical example only after validating settlement and instrument conventions. Government-bond dashboards, corporate-credit workflows, and reusable AI research skills remain development goals, not shipped features.
+The code, tests and pages were written with AI assistance: the coupon-date example in October 2026, and the pricing, return split, track record and documentation on 30 November 2026. They are for study, review and extension, and are not presented as unaided or professional work.
 
-## Attribution, contributions, and contact
-
-The offline example and tests were added with AI assistance during an October 2026 portfolio improvement session. They are intended for study, review, and extension; they are not presented as prior professional work. Existing research materials are preserved.
-
-Open an issue with a reproducible problem or suggested improvement. Do not attach confidential information or restricted datasets.
+Open an issue with a reproducible problem or a suggested improvement. Do not attach confidential information or restricted datasets.
 
 [Xavier Chen on LinkedIn](https://www.linkedin.com/in/xiaowen-chen/) · [GitHub portfolio](https://github.com/Xiaowen-CHEN-Learner)
 
 ## License
 
-No project-wide license has been added. Third-party data retain their applicable rights and restrictions.
+No project-wide license has been added. Third-party data keep their own rights and restrictions.
 
 ---
 
