@@ -6,3 +6,6 @@ __pycache__/
 !.env.example
 output/
 .DS_Store
+
+# Licensed or private data stays out of the repository
+data/private/
