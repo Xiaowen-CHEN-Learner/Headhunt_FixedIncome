@@ -1,11 +1,11 @@
-name: Bond example checks
+name: Checks
 
 on:
   push:
     branches: [main]
-    paths: ['bond_demo.py', 'tests/**', 'examples/**', '.github/workflows/bond-example.yml']
+    paths: ['**.py', 'tests/**', 'examples/**', 'data/**', 'calls/**', 'TRACK_RECORD.md', '.github/workflows/bond-example.yml']
   pull_request:
-    paths: ['bond_demo.py', 'tests/**', 'examples/**', '.github/workflows/bond-example.yml']
+    paths: ['**.py', 'tests/**', 'examples/**', 'data/**', 'calls/**', 'TRACK_RECORD.md', '.github/workflows/bond-example.yml']
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,9 @@ jobs:
           persist-credentials: false
       - name: Show Python version
         run: python3 --version
-      - name: Run offline unit tests
+      - name: Run unit tests
         run: python3 -m unittest discover -s tests -v
-      - name: Run documented example
+      - name: Check that the track record matches its inputs
+        run: python3 track_record.py --check
+      - name: Run the coupon-date example
         run: python3 bond_demo.py
