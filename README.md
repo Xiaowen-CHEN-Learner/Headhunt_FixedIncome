@@ -1,9 +1,8 @@
-# Fixed-Income Research Lab
+# Fixed-income research lab
 
-Dated calls on rates and credit, each graded against public data with code anyone can rerun.
+At Fordham, my groups took a view on the Fed’s next two meetings and weighed a two-year Treasury against rolling bills or buying a ten-year note. I put both calls here with the original decks, the dates we made them and the code I use to score them.
 
-**Xavier Chen · Fordham MS Finance**
-**Status:** Educational research. Not a trading service and not investment advice.
+Xavier Chen · Fordham MS Finance
 
 ## Track record
 
@@ -14,13 +13,13 @@ Dated calls on rates and credit, each graded against public data with code anyon
 
 **[Read the full track record](TRACK_RECORD.md)**, with the scores, the return split, every trigger and the caveats.
 
-Both calls come from Fordham group projects and were added here afterwards, on 30 Nov 2026. Two calls are not yet a track record. From here on a call is committed before its outcome, and the commit is its time stamp.
+I added both calls on 30 Nov 2026. The original decks show what was public at each decision date. Two calls are too few to judge forecasting skill. For new calls, I use the Git commit date to show when I published the view.
 
 ## How a call is graded
 
 - **Probability calls** get a Brier score and a log score, shown beside the market's probabilities as recorded when the call was made.
 - **Trades** are marked to market as a note bought at par and valued off the Treasury's published par curve. The return is split into carry, roll-down and curve change, set against the alternatives the call rejected, and each stop, add and target level is checked.
-- **The page is generated.** [`track_record.py`](track_record.py) builds it from the registry in [`calls/`](calls/) and the files in [`data/`](data/), and a test fails if the page and its inputs disagree. A trigger reading that depends on a licensed series is entered in the registry by hand, with its source.
+- **Reproducing the results.** [`track_record.py`](track_record.py) builds it from the registry in [`calls/`](calls/) and the files in [`data/`](data/), and a test fails if the page and its inputs disagree. A trigger reading that depends on a licensed series is entered in the registry by hand, with its source.
 
 Rules for logging a call: [calls/README.md](calls/README.md). Formulas and limits: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
@@ -88,7 +87,7 @@ Next: the official Treasury download, a zero curve and key-rate durations, prici
 
 The two calls are from Fordham group projects; co-authors are credited on the cover of each deck, linked from the track record.
 
-The code, tests and pages were written with AI assistance: the coupon-date example in October 2026, and the pricing, return split, track record and documentation on 30 November 2026. They are for study, review and extension, and are not presented as unaided or professional work.
+I used AI assistance to write the code, tests and pages. The coupon-date example dates to October 2026. I added the pricing, return attribution, track record and documentation on 30 November as coursework and independent study.
 
 Open an issue with a reproducible problem or a suggested improvement. Do not attach confidential information or restricted datasets.
 
